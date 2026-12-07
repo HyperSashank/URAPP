@@ -1,0 +1,134 @@
+
+.finance-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(7px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  animation: fadeIn 0.2s ease;
+}
+
+.finance-modal {
+  width: 100%;
+  max-width: 450px;
+  padding: 25px;
+  background: #14151C;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 21px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
+  animation: fadeIn 0.25s ease;
+}
+
+.finance-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.finance-modal-header h3 {
+  font-size: 21px;
+  margin-top: 7px;
+}
+
+.modal-close {
+  background: var(--glass-bg);
+  color: var(--text-secondary);
+  padding: 9px;
+  border-radius: 10px;
+}
+
+.finance-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.finance-modal label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.finance-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 13px;
+  height: 48px;
+  border: 1px solid var(--glass-border);
+  border-radius: 11px;
+  background: #0B0C11;
+  color: var(--accent-red);
+}
+
+.finance-input-wrapper:focus-within {
+  border-color: var(--accent-red);
+  box-shadow: var(--glow-red);
+}
+
+.finance-input-wrapper input {
+  width: 100%;
+  background: transparent;
+  outline: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 13px;
+  min-width: 0;
+}
+
+.finance-input-wrapper input::placeholder {
+  color: var(--text-muted);
+}
+
+.finance-input-wrapper input::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+.finance-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.cancel-btn,
+.save-btn {
+  padding: 11px 17px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cancel-btn {
+  background: var(--glass-bg);
+  color: var(--text-secondary);
+  border: 1px solid var(--glass-border);
+}
+
+.save-btn {
+  background: var(--accent-red);
+  color: white;
+}
+
+.save-btn:hover {
+  box-shadow: var(--glow-red);
+}
+
+@media (max-width: 480px) {
+  .finance-modal {
+    padding: 20px;
+  }
+}
+
+.balance-date-note {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-top: 2px;
+}

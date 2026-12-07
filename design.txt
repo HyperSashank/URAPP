@@ -1,0 +1,164 @@
+frontend/
+│
+├── public/
+│   ├── favicon.svg
+│   ├── manifest.json
+│   └── icons/
+│
+├── src/
+│   ├── assets/
+│   │   ├── images/
+│   │   ├── icons/
+│   │   └── textures/
+│   │
+│   ├── components/
+│   │   ├── Sidebar/
+│   │   │   ├── Sidebar.jsx
+│   │   │   └── Sidebar.css
+│   │   │
+│   │   ├── ProfileMenu/
+│   │   │   ├── ProfileMenu.jsx
+│   │   │   └── ProfileMenu.css
+│   │   │
+│   │   ├── Navbar/
+│   │   │   ├── Navbar.jsx
+│   │   │   └── Navbar.css
+│   │   │
+│   │   └── Cards/
+│   │       ├── GlassCard.jsx
+│   │       ├── GlassCard.css
+│   │       ├── StatCard.jsx
+│   │       └── StatCard.css
+│   │
+│   ├── pages/
+│   │   ├── Dashboard/
+│   │   │   ├── Dashboard.jsx
+│   │   │   └── Dashboard.css
+│   │   │
+│   │   ├── Finance/
+│   │   │   ├── Finance.jsx
+│   │   │   └── Finance.css
+│   │   │
+│   │   ├── Diet/
+│   │   │   ├── Diet.jsx
+│   │   │   └── Diet.css
+│   │   │
+│   │   ├── Exercise/
+│   │   │   ├── Exercise.jsx
+│   │   │   └── Exercise.css
+│   │   │
+│   │   ├── ContentCreation/
+│   │   │   ├── ContentCreation.jsx
+│   │   │   └── ContentCreation.css
+│   │   │
+│   │   ├── LogMessages/
+│   │   │   ├── LogMessages.jsx
+│   │   │   └── LogMessages.css
+│   │   │
+│   │   ├── UnifiedLogs/
+│   │   │   ├── UnifiedLogs.jsx
+│   │   │   └── UnifiedLogs.css
+│   │   │
+│   │   ├── Questionnaire/
+│   │   │   ├── Questionnaire.jsx
+│   │   │   └── Questionnaire.css
+│   │   │
+│   │   └── Profile/
+│   │       ├── Profile.jsx
+│   │       └── Profile.css
+│   │
+│   ├── services/
+│   │   ├── api.js
+│   │   ├── authService.js
+│   │   ├── financeService.js
+│   │   ├── dietService.js
+│   │   ├── exerciseService.js
+│   │   ├── contentService.js
+│   │   ├── logService.js
+│   │   ├── profileService.js
+│   │   └── exportService.js
+│   │
+│   ├── context/
+│   │   ├── AuthContext.jsx
+│   │   ├── ThemeContext.jsx
+│   │   └── ProfileContext.jsx
+│   │
+│   ├── hooks/
+│   │   ├── useAuth.js
+│   │   ├── useFinance.js
+│   │   ├── useDiet.js
+│   │   ├── useExercise.js
+│   │   ├── useContent.js
+│   │   ├── useUnifiedLogs.js
+│   │   └── useDateFilter.js
+│   │
+│   ├── styles/
+│   │   ├── variables.css
+│   │   ├── global.css
+│   │   ├── typography.css
+│   │   ├── glassmorphism.css
+│   │   ├── responsive.css
+│   │   └── animations.css
+│   │
+│   ├── App.jsx
+│   └── main.jsx
+│
+├── index.html
+├── package.json
+└── vite.config.js
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+backend/
+│
+├── config/
+│   └── database.js
+│
+├── models/
+│   ├── User.js
+│   ├── DailyBalance.js
+│   ├── Expense.js
+│   ├── Meal.js
+│   ├── NutritionLog.js
+│   ├── Workout.js
+│   ├── PersonalRecord.js
+│   ├── ContentPost.js
+│   ├── JournalEntry.js
+│   └── Questionnaire.js
+│
+├── controllers/
+│   ├── authController.js
+│   ├── financeController.js
+│   ├── dietController.js
+│   ├── exerciseController.js
+│   ├── contentController.js
+│   ├── logController.js
+│   ├── profileController.js
+│   └── questionnaireController.js
+│
+├── routes/
+│   ├── authRoutes.js
+│   ├── financeRoutes.js
+│   ├── dietRoutes.js
+│   ├── exerciseRoutes.js
+│   ├── contentRoutes.js
+│   ├── logRoutes.js
+│   ├── profileRoutes.js
+│   └── questionnaireRoutes.js
+│
+├── middleware/
+│   ├── authMiddleware.js
+│   ├── errorMiddleware.js
+│   └── validateMiddleware.js
+│
+├── utils/
+│   ├── generateToken.js
+│   ├── dateUtils.js
+│   └── responseHandler.js
+│
+├── server.js
+├── .env
+├── .gitignore
+└── package.json

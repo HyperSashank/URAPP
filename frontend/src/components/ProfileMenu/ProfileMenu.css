@@ -1,0 +1,35 @@
+
+.floating-profile-panel {
+  background: rgba(12, 13, 18, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 20px 65px rgba(0, 0, 0, 0.65),
+    0 0 25px rgba(255, 48, 79, 0.06);
+}
+
+.floating-profile-button {
+  background: linear-gradient(
+    135deg,
+    var(--accent-red),
+    var(--accent-violet)
+  );
+  color: #FFFFFF;
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(255, 48, 79, 0.2);
+}
+
+.floating-profile-button:hover {
+  box-shadow:
+    0 8px 30px rgba(255, 48, 79, 0.25);
+}
+
+.floating-menu-link:hover,
+.floating-menu-link.active {
+  background: rgba(255, 48, 79, 0.12);
+  color: var(--accent-red);
+}
+
+.floating-settings {
+  color: var(--accent-cyan);
+}

@@ -1,0 +1,28 @@
+
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --space-lg: 18px;
+    --space-xl: 24px;
+  }
+
+  body {
+    font-size: 13px;
+  }
+
+  .glass-card {
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --space-md: 14px;
+    --space-lg: 16px;
+  }
+}

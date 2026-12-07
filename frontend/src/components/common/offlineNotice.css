@@ -1,0 +1,161 @@
+
+.offline-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 25px;
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(104, 169, 135, 0.09),
+      transparent 38%
+    ),
+    var(--bg-primary);
+  animation: offlineFadeIn 0.35s ease;
+}
+
+.offline-content {
+  width: 100%;
+  max-width: 410px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.offline-icon-wrapper {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 28px;
+}
+
+.offline-icon {
+  width: 80px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+  border-radius: 26px;
+  color: var(--accent-saffron);
+  background: rgba(230, 154, 82, 0.09);
+  border: 1px solid rgba(230, 154, 82, 0.25);
+  animation: offlineFloat 2.5s ease-in-out infinite;
+  z-index: 2;
+}
+
+.offline-pulse {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(230, 154, 82, 0.3);
+  border-radius: 50%;
+  animation: offlinePulse 2s ease-out infinite;
+}
+
+.offline-accent-line {
+  width: 45px;
+  height: 3px;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    var(--accent-saffron),
+    var(--accent-ivory),
+    var(--accent-green)
+  );
+  margin-bottom: 22px;
+}
+
+.offline-content h2 {
+  font-size: clamp(23px, 5vw, 29px);
+  margin-bottom: 12px;
+}
+
+.offline-content > p {
+  max-width: 340px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.offline-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 27px;
+  padding: 10px 15px;
+  background: rgba(214, 111, 111, 0.09);
+  border: 1px solid rgba(214, 111, 111, 0.18);
+  border-radius: 30px;
+  color: #DF8989;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.offline-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #DF8989;
+  animation: offlineBlink 1.2s infinite;
+}
+
+.offline-waiting {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-muted);
+  font-size: 11px;
+  margin-top: 24px;
+}
+
+.offline-spin {
+  animation: offlineRotate 1.5s linear infinite;
+}
+
+.offline-brand {
+  margin-top: 65px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+}
+
+.offline-brand span {
+  color: var(--accent-saffron);
+}
+
+@keyframes offlineFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes offlineFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes offlinePulse {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes offlineBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes offlineRotate {
+  to { transform: rotate(360deg); }
+}

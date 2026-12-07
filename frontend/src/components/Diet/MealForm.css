@@ -1,0 +1,160 @@
+.diet-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.76);
+  backdrop-filter: blur(9px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.diet-meal-modal {
+  width: min(100%, 560px);
+  max-height: 92vh;
+  overflow: auto;
+  background: #111113;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 25px 90px rgba(0, 0, 0, 0.55);
+}
+
+.diet-modal-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 23px;
+}
+
+.diet-modal-title-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: #ff4b5f;
+  background: rgba(255, 55, 78, 0.12);
+}
+
+.diet-modal-heading h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 20px;
+}
+
+.diet-modal-heading p {
+  margin: 5px 0 0;
+  color: #8e8e98;
+  font-size: 12px;
+}
+
+.diet-modal-close {
+  margin-left: auto;
+  border: 0;
+  background: #222226;
+  color: #aaa;
+  border-radius: 10px;
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.diet-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.diet-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.diet-field-wide {
+  grid-column: 1 / -1;
+}
+
+.diet-field span {
+  font-size: 12px;
+  color: #b9b9c2;
+  font-weight: 600;
+}
+
+.diet-field input,
+.diet-field select {
+  width: 100%;
+  box-sizing: border-box;
+  background: #1b1b20;
+  border: 1px solid #33333b;
+  border-radius: 10px;
+  padding: 12px;
+  color: #f4f4f5;
+  outline: none;
+  font: inherit;
+  font-size: 13px;
+}
+
+.diet-field input:focus,
+.diet-field select:focus {
+  border-color: #ff465d;
+  box-shadow: 0 0 0 3px rgba(255, 70, 93, 0.1);
+}
+
+.diet-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.diet-primary-btn,
+.diet-secondary-btn {
+  border-radius: 10px;
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.diet-primary-btn {
+  border: 1px solid #ff4058;
+  background: linear-gradient(135deg, #ff465d, #c91f3b);
+  color: #fff;
+}
+
+.diet-primary-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.diet-secondary-btn {
+  border: 1px solid #34343c;
+  background: #202025;
+  color: #c7c7ce;
+}
+
+@media (max-width: 480px) {
+  .diet-meal-modal {
+    padding: 19px;
+  }
+
+  .diet-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .diet-field-wide {
+    grid-column: auto;
+  }
+
+  .diet-modal-actions button {
+    flex: 1;
+    justify-content: center;
+  }
+}

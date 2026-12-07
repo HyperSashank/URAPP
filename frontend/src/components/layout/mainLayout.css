@@ -1,0 +1,31 @@
+
+.app-layout {
+  min-height: 100vh;
+  background: var(--bg-primary);
+}
+
+.main-area {
+  min-height: 100vh;
+  margin-left: var(--sidebar-width);
+  transition: margin-left 0.3s ease;
+}
+
+.main-area.sidebar-is-collapsed {
+  margin-left: var(--sidebar-collapsed-width);
+}
+
+.page-content {
+  padding: 30px;
+  min-height: calc(100vh - var(--topbar-height));
+}
+
+@media (max-width: 768px) {
+  .main-area,
+  .main-area.sidebar-is-collapsed {
+    margin-left: 0;
+  }
+
+  .page-content {
+    padding: 18px 15px 100px;
+  }
+}

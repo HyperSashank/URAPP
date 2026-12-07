@@ -1,0 +1,65 @@
+
+:root {
+  /* Background */
+  --bg-primary: #08090C;
+  --bg-secondary: #101116;
+  --bg-tertiary: #191A22;
+
+  /* Main accents */
+  --accent-saffron: #FF304F;
+  --accent-green: #00F5D4;
+  --accent-ivory: #F2F2F5;
+
+  /* Neon accents */
+  --accent-red: #FF304F;
+  --accent-cyan: #00F5D4;
+  --accent-violet: #B026FF;
+
+  /* Text */
+  --text-primary: #F2F2F5;
+  --text-secondary: #A0A1AE;
+  --text-muted: #696B78;
+
+  /* Glass surfaces */
+  --glass-bg: rgba(255, 255, 255, 0.035);
+  --glass-bg-hover: rgba(255, 255, 255, 0.065);
+  --glass-border: rgba(255, 255, 255, 0.085);
+  --glass-blur: 20px;
+
+  /* Status */
+  --success: #00F5D4;
+  --warning: #FFB84D;
+  --danger: #FF304F;
+  --info: #B026FF;
+
+  /* Glow */
+  --glow-red: 0 0 22px rgba(255, 48, 79, 0.20);
+  --glow-cyan: 0 0 22px rgba(0, 245, 212, 0.15);
+  --glow-violet: 0 0 22px rgba(176, 38, 255, 0.15);
+
+  /* Shadows */
+  --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 12px 35px rgba(0, 0, 0, 0.3);
+
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+
+  /* Spacing */
+  --space-xs: 6px;
+  --space-sm: 12px;
+  --space-md: 18px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* Layout */
+  --sidebar-width: 250px;
+  --sidebar-collapsed-width: 82px;
+  --topbar-height: 76px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+}

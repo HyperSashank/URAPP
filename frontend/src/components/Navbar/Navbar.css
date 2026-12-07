@@ -1,0 +1,167 @@
+
+.topbar {
+  height: var(--topbar-height);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  border-bottom: 1px solid var(--glass-border);
+  background: rgba(10, 11, 15, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.topbar-left,
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.topbar-left h1 {
+  font-size: 21px;
+  letter-spacing: -0.4px;
+}
+
+.topbar-left p {
+  color: var(--text-muted);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.topbar-actions {
+  gap: 17px;
+}
+
+.topbar-date {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  padding: 10px 13px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  white-space: nowrap;
+}
+
+.topbar-date svg {
+  color: var(--accent-red);
+  flex-shrink: 0;
+}
+
+.topbar-date:hover {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  color: var(--text-primary);
+}
+
+.topbar-date input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.topbar-date input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
+.notification-button {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--text-secondary);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  position: relative;
+}
+
+.notification-button:hover {
+  color: var(--accent-red);
+}
+
+.notification-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--accent-red);
+  border-radius: 50%;
+  position: absolute;
+  top: 7px;
+  right: 7px;
+}
+
+.topbar-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(
+    135deg,
+    var(--accent-red),
+    var(--accent-cyan)
+  );
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.mobile-menu-trigger {
+  display: none;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    padding: 0 14px;
+    height: 68px;
+  }
+
+  .mobile-menu-trigger {
+    display: flex;
+  }
+
+  .topbar-left {
+    gap: 10px;
+  }
+
+  .topbar-left h1 {
+    font-size: 17px;
+  }
+
+  .topbar-left p {
+    display: none;
+  }
+
+  .topbar-actions {
+    gap: 7px;
+  }
+
+  .topbar-date {
+    padding: 9px 5px;
+    gap: 5px;
+    font-size: 9px;
+    max-width: 165px;
+    overflow: hidden;
+  }
+
+  .topbar-date span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-date svg {
+    width: 15px;
+  }
+}

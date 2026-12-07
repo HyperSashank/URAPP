@@ -1,0 +1,455 @@
+.diet-page {
+  color: #f4f4f5;
+  padding: 4px 2px 35px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+/* Heading */
+
+.diet-page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.diet-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #aaaab3;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.diet-eyebrow span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff435b;
+  box-shadow: 0 0 12px #ff435b;
+}
+
+.diet-page-heading h2 {
+  font-size: 34px;
+  letter-spacing: -1.3px;
+  margin: 8px 0 5px;
+  color: #fff;
+}
+
+.diet-page-heading h2 span {
+  color: #ff435b;
+}
+
+.diet-page-heading p {
+  margin: 0;
+  color: #888892;
+  font-size: 13px;
+}
+
+.diet-add-meal-btn,
+.diet-add-inline-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #ff435b;
+  background: linear-gradient(135deg, #ff465d, #c91f3b);
+  color: white;
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  box-shadow: 0 5px 22px rgba(255, 55, 80, 0.14);
+}
+
+/* Date strip */
+
+.diet-date-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #151519;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 13px 16px;
+  margin-bottom: 20px;
+}
+
+.diet-date-strip > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #92929c;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+
+.diet-date-strip svg {
+  color: #ff566b;
+}
+
+.diet-date-strip strong {
+  color: #eee;
+}
+
+.diet-date-strip button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #33333a;
+  border-radius: 8px;
+  background: #202025;
+  color: #c8c8cf;
+  padding: 8px 10px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.diet-spin {
+  animation: dietspin 1s linear infinite;
+}
+
+@keyframes dietspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Calorie overview */
+
+.diet-calorie-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: 25px 27px;
+  border: 1px solid rgba(255, 73, 95, 0.2);
+  border-radius: 17px;
+  background:
+    radial-gradient(
+      ellipse at 12% 50%,
+      rgba(255, 54, 80, 0.12),
+      transparent 48%
+    ),
+    linear-gradient(120deg, #1b171b, #151519 70%);
+  margin-bottom: 26px;
+}
+
+.diet-calorie-main {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.diet-calorie-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: rgba(255, 65, 88, 0.14);
+  display: grid;
+  place-items: center;
+  color: #ff5269;
+}
+
+.diet-calorie-main > div:last-child > span,
+.diet-calorie-side > span {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+  color: #a5a5ae;
+}
+
+.diet-calorie-main h3 {
+  margin: 5px 0;
+  color: #fff;
+  font-size: 34px;
+  letter-spacing: -1px;
+}
+
+.diet-calorie-main h3 small,
+.diet-calorie-side strong small {
+  font-size: 13px;
+  color: #aaa;
+  font-weight: 500;
+}
+
+.diet-calorie-main p {
+  margin: 0;
+  color: #9696a0;
+  font-size: 11px;
+}
+
+.diet-calorie-side {
+  width: min(34%, 280px);
+  min-width: 190px;
+}
+
+.diet-calorie-side strong {
+  display: block;
+  font-size: 23px;
+  color: #fff;
+  margin: 5px 0 12px;
+}
+
+.diet-calorie-track,
+.diet-progress-track {
+  height: 7px;
+  background: #303036;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.diet-calorie-track > div,
+.diet-progress-track > div {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #ff344f, #ff8b65);
+  transition: width 0.3s ease;
+}
+
+.diet-calorie-side > small {
+  display: block;
+  margin-top: 7px;
+  color: #8d8d97;
+  font-size: 10px;
+}
+
+/* Section headings */
+
+.diet-section,
+.diet-meals-section {
+  margin-top: 25px;
+}
+
+.diet-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 14px;
+}
+
+.diet-section-heading > div > span {
+  font-size: 9px;
+  letter-spacing: 1.7px;
+  font-weight: 800;
+  color: #85858f;
+}
+
+.diet-section-heading h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 5px 0 0;
+  font-size: 19px;
+  color: #f4f4f5;
+}
+
+.diet-section-heading h3 small {
+  font-size: 10px;
+  color: #85858f;
+  font-weight: 500;
+}
+
+.diet-target-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #21191d;
+  border: 1px solid rgba(255, 75, 95, 0.28);
+  border-radius: 9px;
+  padding: 9px 12px;
+  color: #ff7b8b;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Macro cards */
+
+.diet-progress-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.diet-progress-card {
+  background: #17171b;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 15px;
+  padding: 17px;
+}
+
+.diet-progress-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #b5b5bd;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.diet-progress-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ff6879;
+}
+
+.diet-progress-numbers {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 16px 0 12px;
+}
+
+.diet-progress-numbers > strong {
+  font-size: 24px;
+  color: #fff;
+}
+
+.diet-progress-numbers > strong small {
+  font-size: 11px;
+  color: #999;
+}
+
+.diet-progress-numbers > span {
+  font-size: 10px;
+  color: #85858f;
+}
+
+.diet-progress-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 7px;
+  margin-top: 8px;
+  color: #85858f;
+  font-size: 9px;
+}
+
+.diet-progress-card.protein .diet-progress-icon {
+  color: #ff6476;
+  background: rgba(255, 75, 95, 0.1);
+}
+
+.diet-progress-card.carbs .diet-progress-icon {
+  color: #e9b75d;
+  background: rgba(233, 183, 93, 0.1);
+}
+
+.diet-progress-card.fats .diet-progress-icon {
+  color: #68b8e8;
+  background: rgba(104, 184, 232, 0.1);
+}
+
+/* Messages */
+
+.diet-message {
+  padding: 12px 15px;
+  border-radius: 10px;
+  margin: 12px 0;
+  font-size: 12px;
+  background: #1b1b20;
+  color: #ddd;
+}
+
+.diet-error {
+  border: 1px solid rgba(255, 80, 80, 0.3);
+  color: #ff9292;
+}
+
+.diet-success {
+  border: 1px solid rgba(70, 200, 130, 0.25);
+  color: #8fe0b1;
+  display: flex;
+  justify-content: space-between;
+}
+
+.diet-success button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Loading */
+
+.diet-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 55px;
+  color: #aaa;
+  font-size: 13px;
+}
+
+.diet-loading > div {
+  width: 19px;
+  height: 19px;
+  border: 2px solid #444;
+  border-top-color: #ff435b;
+  border-radius: 50%;
+  animation: dietspin 0.8s linear infinite;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+  .diet-progress-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .diet-progress-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .diet-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .diet-add-meal-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .diet-calorie-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .diet-calorie-side {
+    width: 100%;
+  }
+
+  .diet-progress-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .diet-progress-card:last-child {
+    grid-column: auto;
+  }
+
+  .diet-date-strip {
+    align-items: flex-start;
+  }
+
+  .diet-date-strip > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+}   
