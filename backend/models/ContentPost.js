@@ -1,5 +1,5 @@
 
-const createModel = require('./modelUtils');
+const createModel = require('../utils/modelUtils');
 
 const ContentPost = createModel('ContentPost');
 

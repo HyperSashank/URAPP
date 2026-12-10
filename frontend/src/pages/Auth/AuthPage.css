@@ -476,3 +476,71 @@
     margin-top: 35px;
   }
 }
+
+.auth-link-button {
+  background: transparent;
+  border: none;
+  color: #ff4545;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.auth-link-button:hover {
+  color: #ff7777;
+  text-decoration: underline;
+}
+
+.auth-otp-resend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 4px 0 12px;
+  font-size: 12px;
+  color: #999;
+}
+
+.auth-otp-resend button {
+  background: transparent;
+  border: none;
+  color: #ff4545;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-otp-resend button:hover {
+  color: #ff7777;
+  text-decoration: underline;
+}
+
+.auth-otp-resend button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.auth-back-button {
+  display: block;
+  margin: 14px auto 0;
+}
+
+.auth-message {
+  padding: 11px 13px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 8px 0;
+}
+
+.auth-error {
+  color: #ff7777;
+  background: rgba(255, 55, 55, 0.09);
+  border: 1px solid rgba(255, 55, 55, 0.2);
+}
+
+.auth-success {
+  color: #70e6a0;
+  background: rgba(50, 220, 120, 0.08);
+  border: 1px solid rgba(50, 220, 120, 0.2);
+}

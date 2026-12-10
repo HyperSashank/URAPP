@@ -1,6 +1,5 @@
 
-const createModel = require('./modelUtils');
-
+const createModel = require('../utils/modelUtils');
 const Workout = createModel('Workout');
 
 module.exports = {

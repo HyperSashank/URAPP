@@ -9,6 +9,10 @@ const authRoutes = require('./routes/authRoutes');
 const errorMiddleware = require('./middleware/errorMiddleware');
 const profileRoutes = require('./routes/profileRoutes');
 const app = express();
+const exerciseRoutes = require('./routes/exerciseRoutes');
+const contentRoutes = require('./routes/contentRoutes');
+const logRoutes = require('./routes/logRoutes');
+const urDataRoutes = require('./routes/urDataRoutes');
 
 // Middleware
 app.use(cors({
@@ -36,6 +40,11 @@ app.use('/api/finance', financeRoutes);
 app.use('/api/profile', profileRoutes);
 // Error handling (must be registered after routes)
 app.use('/api/diet', dietRoutes);
+app.use('/api/exercise', exerciseRoutes);
+app.use('/api/content', contentRoutes);
+app.use('/api/log', logRoutes);
+app.use('/api/ur-data', urDataRoutes);
+
 app.use(errorMiddleware);
 
 // Start server

@@ -23,8 +23,8 @@ const navigationItems = [
   { name: 'Diet', path: '/diet', icon: Utensils },
   { name: 'Exercise', path: '/exercise', icon: Dumbbell },
   { name: 'Content Creation', path: '/content', icon: Video },
-  { name: 'Log Messages', path: '/messages', icon: NotebookPen },
-  { name: 'Unified Logs', path: '/logs', icon: History },
+  { name: 'Log Messages', path: '/logs', icon: NotebookPen },
+  { name: 'UR data', path: '/ur-data', icon: History },
   { name: 'Questionnaire', path: '/questionnaire', icon: ClipboardList }
 ];
 

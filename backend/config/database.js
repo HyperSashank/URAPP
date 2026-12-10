@@ -7,7 +7,7 @@ let db;
 async function connectDB() {
   try {
     const uri = process.env.MONGODB_URI;
-    const dbName = process.env.DB_NAME || 'URAPP' ;
+    const dbName = process.env.DB_NAME || 'URAPP';
 
     if (!uri) {
       throw new Error('MONGODB_URI is missing in .env');
@@ -28,11 +28,19 @@ async function connectDB() {
 
   } catch (error) {
     console.error('Database connection failed:', error.message);
+
+    if (client) {
+      await client.close().catch(() => {});
+      client = null;
+      db = null;
+    }
+
     throw error;
   }
 }
 
 async function initializeIndexes() {
+
   // Users
   await db.collection('Users').createIndex(
     { username: 1 },
@@ -57,23 +65,37 @@ async function initializeIndexes() {
   });
 
   // Monthly starting balances
-await db.collection('MonthlyBalance').createIndex(
-  { userId: 1, month: 1 },
-  { unique: true }
-);
+  await db.collection('MonthlyBalance').createIndex(
+    { userId: 1, month: 1 },
+    { unique: true }
+  );
 
-// Finance transactions (credits and debits)
-await db.collection('FinanceTransaction').createIndex({
-  userId: 1,
-  date: -1,
-  createdAt: -1
-});
+  // Finance transactions
+  await db.collection('FinanceTransaction').createIndex({
+    userId: 1,
+    date: -1,
+    createdAt: -1
+  });
 
-await db.collection('FinanceTransaction').createIndex({
-  userId: 1,
-  type: 1,
-  date: -1
-});
+  await db.collection('FinanceTransaction').createIndex({
+    userId: 1,
+    type: 1,
+    date: -1
+  });
+
+  // Journal entries
+  await db.collection('JournalEntry').createIndex(
+    { userId: 1, date: 1 },
+    {
+      unique: true,
+      name: 'unique_daily_journal_entry'
+    }
+  );
+
+  await db.collection('JournalEntry').createIndex({
+    userId: 1,
+    date: -1
+  });
 
   // Meals
   await db.collection('Meal').createIndex({
@@ -105,12 +127,6 @@ await db.collection('FinanceTransaction').createIndex({
     createdAt: -1
   });
 
-  // Journal
-  await db.collection('JournalEntry').createIndex({
-    userId: 1,
-    date: -1
-  });
-
   // Questionnaire
   await db.collection('Questionnaire').createIndex({
     userId: 1,
@@ -118,9 +134,23 @@ await db.collection('FinanceTransaction').createIndex({
   });
 
   // Password reset OTPs
+  // Existing MongoDB index name: expiresAt_1
   await db.collection('PasswordResetOTPs').createIndex(
     { expiresAt: 1 },
-    { expireAfterSeconds: 0 }
+    {
+      expireAfterSeconds: 0,
+      name: 'expiresAt_1'
+    }
+  );
+
+  // Signup verification OTPs
+  // Existing MongoDB index name: signup_otp_expiry
+  await db.collection('SignupVerificationOTPs').createIndex(
+    { expiresAt: 1 },
+    {
+      expireAfterSeconds: 0,
+      name: 'signup_otp_expiry'
+    }
   );
 
   console.log('MongoDB indexes initialized');

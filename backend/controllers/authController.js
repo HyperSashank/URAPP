@@ -1,33 +1,25 @@
+
 const generateToken = require('../utils/generateToken');
 const bcrypt = require('bcryptjs');
-// const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
 const nodemailer = require('nodemailer');
 
 const User = require('../models/User');
 const { getDB } = require('../config/database');
 
-// Email configuration
+const OTP_EXPIRY_MINUTES = 10;
+const MAX_OTP_ATTEMPTS = 5;
+
 const transporter = nodemailer.createTransport({
-  host: process.env.EMAIL_HOST,
+  host: process.env.EMAIL_HOST || 'smtp.gmail.com',
   port: Number(process.env.EMAIL_PORT || 587),
-  secure: Number(process.env.EMAIL_PORT) === 465,
+  secure: Number(process.env.EMAIL_PORT || 587) === 465,
   auth: {
     user: process.env.EMAIL_USER,
     pass: process.env.EMAIL_PASS
   }
 });
 
-// // Generate JWT
-// const generateToken = (userId) => {
-//   return jwt.sign(
-//     { userId },
-//     process.env.JWT_SECRET,
-//     { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
-//   );
-// };
-
-// Return safe user information
 const formatUser = (user) => ({
   id: user._id.toString(),
   fullName: user.fullName,
@@ -39,13 +31,47 @@ const formatUser = (user) => ({
   loginCount: user.loginCount || 0
 });
 
-// REGISTER
+function generateOTP() {
+  return crypto.randomInt(100000, 1000000).toString();
+}
+
+function hashOTP(otp) {
+  return crypto.createHash('sha256').update(String(otp)).digest('hex');
+}
+
+function otpMatches(enteredOTP, storedHash) {
+  const suppliedHash = hashOTP(enteredOTP);
+
+  return crypto.timingSafeEqual(
+    Buffer.from(suppliedHash, 'hex'),
+    Buffer.from(storedHash, 'hex')
+  );
+}
+
+async function sendOTPEmail({ email, otp, subject, purpose }) {
+  await transporter.sendMail({
+    from: process.env.EMAIL_FROM || process.env.EMAIL_USER,
+    to: email,
+    subject,
+    text: `Your URAPP ${purpose} verification code is ${otp}.
+
+This code expires in ${OTP_EXPIRY_MINUTES} minutes.
+
+Do not share this code with anyone.`
+  });
+}
+
+// REGISTER: SEND OTP, DO NOT CREATE USER YET
 exports.register = async (req, res) => {
   try {
     const { fullName, username, email, password } = req.body;
 
-    if (!fullName?.trim() || !username?.trim() ||
-        !email?.trim() || !password) {
+    if (
+      !fullName?.trim() ||
+      !username?.trim() ||
+      !email?.trim() ||
+      !password
+    ) {
       return res.status(400).json({
         success: false,
         message: 'All fields are required'
@@ -58,7 +84,7 @@ exports.register = async (req, res) => {
     if (!/^[a-z0-9_]{3,20}$/.test(normalizedUsername)) {
       return res.status(400).json({
         success: false,
-        message: 'Username must be 3-20 characters'
+        message: 'Username must be 3-20 characters and contain only letters, numbers or underscores'
       });
     }
 
@@ -76,13 +102,8 @@ exports.register = async (req, res) => {
       });
     }
 
-    const existingUsername = await User.findByUsername(
-      normalizedUsername
-    );
-
-    const existingEmail = await User.findByEmail(
-      normalizedEmail
-    );
+    const existingUsername = await User.findByUsername(normalizedUsername);
+    const existingEmail = await User.findByEmail(normalizedEmail);
 
     if (existingUsername || existingEmail) {
       return res.status(409).json({
@@ -91,13 +112,137 @@ exports.register = async (req, res) => {
       });
     }
 
+    const db = getDB();
+    const signupCollection = db.collection('SignupVerificationOTPs');
+
+    // Remove any previous pending signup for this email.
+    await signupCollection.deleteMany({
+      email: normalizedEmail
+    });
+
+    const otp = generateOTP();
+    const now = new Date();
+
+    // Hash the password before storing it in the pending signup record.
     const hashedPassword = await bcrypt.hash(password, 12);
 
-    const user = await User.create({
+    await signupCollection.insertOne({
       fullName: fullName.trim(),
       username: normalizedUsername,
       email: normalizedEmail,
-      password: hashedPassword
+      password: hashedPassword,
+      otpHash: hashOTP(otp),
+      attempts: 0,
+      createdAt: now,
+      expiresAt: new Date(
+        now.getTime() + OTP_EXPIRY_MINUTES * 60 * 1000
+      )
+    });
+
+    try {
+      await sendOTPEmail({
+        email: normalizedEmail,
+        otp,
+        subject: 'URAPP - Verify Your Email',
+        purpose: 'signup'
+      });
+    } catch (emailError) {
+      await signupCollection.deleteMany({
+        email: normalizedEmail
+      });
+
+      throw emailError;
+    }
+
+    return res.status(200).json({
+      success: true,
+      verificationRequired: true,
+      message: 'Verification OTP sent to your email'
+    });
+
+  } catch (error) {
+    console.error('Registration error:', error);
+
+    return res.status(500).json({
+      success: false,
+      message: 'Unable to start registration. Please try again.'
+    });
+  }
+};
+
+// VERIFY SIGNUP OTP AND CREATE ACCOUNT
+exports.verifyRegistration = async (req, res) => {
+  try {
+    const email = req.body.email?.trim().toLowerCase();
+    const otp = String(req.body.otp || '');
+
+    if (!email || !/^\d{6}$/.test(otp)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Valid email and six-digit OTP are required'
+      });
+    }
+
+    const db = getDB();
+    const signupCollection = db.collection('SignupVerificationOTPs');
+
+    const pendingSignup = await signupCollection.findOne({
+      email,
+      expiresAt: { $gt: new Date() }
+    });
+
+    if (
+      !pendingSignup ||
+      pendingSignup.attempts >= MAX_OTP_ATTEMPTS
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid or expired verification code. Please register again.'
+      });
+    }
+
+    if (!otpMatches(otp, pendingSignup.otpHash)) {
+      await signupCollection.updateOne(
+        { _id: pendingSignup._id },
+        { $inc: { attempts: 1 } }
+      );
+
+      return res.status(400).json({
+        success: false,
+        message: 'Incorrect OTP'
+      });
+    }
+
+    // Recheck uniqueness immediately before creating the account.
+    const existingUsername = await User.findByUsername(
+      pendingSignup.username
+    );
+
+    const existingEmail = await User.findByEmail(
+      pendingSignup.email
+    );
+
+    if (existingUsername || existingEmail) {
+      await signupCollection.deleteOne({
+        _id: pendingSignup._id
+      });
+
+      return res.status(409).json({
+        success: false,
+        message: 'Username or email already exists'
+      });
+    }
+
+    const user = await User.create({
+      fullName: pendingSignup.fullName,
+      username: pendingSignup.username,
+      email: pendingSignup.email,
+      password: pendingSignup.password
+    });
+
+    // OTP is single-use.
+    await signupCollection.deleteOne({
+      _id: pendingSignup._id
     });
 
     await User.updateLastLogin(
@@ -113,7 +258,7 @@ exports.register = async (req, res) => {
 
     return res.status(201).json({
       success: true,
-      message: 'Account created successfully',
+      message: 'Email verified and account created successfully',
       token,
       user: formatUser(updatedUser)
     });
@@ -126,11 +271,11 @@ exports.register = async (req, res) => {
       });
     }
 
-    console.error('Registration error:', error);
+    console.error('Registration verification error:', error);
 
     return res.status(500).json({
       success: false,
-      message: 'Unable to create account'
+      message: 'Unable to verify registration'
     });
   }
 };
@@ -223,7 +368,7 @@ exports.getMe = async (req, res) => {
   }
 };
 
-// FORGOT PASSWORD
+// FORGOT PASSWORD: SEND OTP
 exports.forgotPassword = async (req, res) => {
   try {
     const email = req.body.email?.trim().toLowerCase();
@@ -237,7 +382,7 @@ exports.forgotPassword = async (req, res) => {
 
     const user = await User.findByEmail(email);
 
-    // Do not disclose whether an email is registered.
+    // Do not reveal whether the account exists.
     if (!user || !user.isActive) {
       return res.json({
         success: true,
@@ -248,13 +393,7 @@ exports.forgotPassword = async (req, res) => {
     const db = getDB();
     const otpCollection = db.collection('PasswordResetOTPs');
 
-    const otp = crypto.randomInt(100000, 1000000).toString();
-
-    const otpHash = crypto
-      .createHash('sha256')
-      .update(otp)
-      .digest('hex');
-
+    const otp = generateOTP();
     const now = new Date();
 
     await otpCollection.deleteMany({
@@ -263,20 +402,21 @@ exports.forgotPassword = async (req, res) => {
 
     await otpCollection.insertOne({
       userId: user._id,
-      otpHash,
+      otpHash: hashOTP(otp),
       attempts: 0,
       createdAt: now,
-      expiresAt: new Date(now.getTime() + 10 * 60 * 1000)
+      expiresAt: new Date(
+        now.getTime() + OTP_EXPIRY_MINUTES * 60 * 1000
+      )
     });
 
     try {
-      await transporter.sendMail({
-        from: process.env.EMAIL_FROM || process.env.EMAIL_USER,
-        to: user.email,
+      await sendOTPEmail({
+        email: user.email,
+        otp,
         subject: 'URAPP - Password Reset',
-        text: `Your URAPP password reset code is ${otp}. It expires in 10 minutes. Do not share this code.`
+        purpose: 'password reset'
       });
-
     } catch (emailError) {
       await otpCollection.deleteMany({
         userId: user._id
@@ -300,10 +440,11 @@ exports.forgotPassword = async (req, res) => {
   }
 };
 
-// RESET PASSWORD
+// RESET PASSWORD: VERIFY OTP AND UPDATE PASSWORD
 exports.resetPassword = async (req, res) => {
   try {
-    const { email, otp, newPassword } = req.body;
+    const { otp, newPassword } = req.body;
+    const email = req.body.email?.trim().toLowerCase();
 
     if (!email || !otp || !newPassword) {
       return res.status(400).json({
@@ -326,9 +467,7 @@ exports.resetPassword = async (req, res) => {
       });
     }
 
-    const normalizedEmail = email.trim().toLowerCase();
-
-    const user = await User.findByEmail(normalizedEmail);
+    const user = await User.findByEmail(email);
 
     if (!user || !user.isActive) {
       return res.status(400).json({
@@ -345,24 +484,17 @@ exports.resetPassword = async (req, res) => {
       expiresAt: { $gt: new Date() }
     });
 
-    if (!resetRecord || resetRecord.attempts >= 5) {
+    if (
+      !resetRecord ||
+      resetRecord.attempts >= MAX_OTP_ATTEMPTS
+    ) {
       return res.status(400).json({
         success: false,
         message: 'Invalid or expired reset code'
       });
     }
 
-    const suppliedHash = crypto
-      .createHash('sha256')
-      .update(String(otp))
-      .digest('hex');
-
-    const matches = crypto.timingSafeEqual(
-      Buffer.from(suppliedHash, 'hex'),
-      Buffer.from(resetRecord.otpHash, 'hex')
-    );
-
-    if (!matches) {
+    if (!otpMatches(otp, resetRecord.otpHash)) {
       await otpCollection.updateOne(
         { _id: resetRecord._id },
         { $inc: { attempts: 1 } }
@@ -381,6 +513,7 @@ exports.resetPassword = async (req, res) => {
       hashedPassword
     );
 
+    // OTP cannot be reused.
     await otpCollection.deleteMany({
       userId: user._id
     });
@@ -399,4 +532,3 @@ exports.resetPassword = async (req, res) => {
     });
   }
 };
-    

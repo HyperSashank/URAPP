@@ -23,6 +23,12 @@ const resetLimiter = rateLimit({
 
 router.post('/register', authLimiter, authController.register);
 
+router.post(
+  '/verify-registration',
+  resetLimiter,
+  authController.verifyRegistration
+);
+
 router.post('/login', authLimiter, authController.login);
 
 router.get('/me', authMiddleware, authController.getMe);

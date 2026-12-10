@@ -1,0 +1,469 @@
+
+/* =========================================
+   LOG MESSAGE - MAIN PAGE
+========================================= */
+
+.log-page {
+  width: 100%;
+  color: #f5f5f5;
+  padding: 10px 4px 30px;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.log-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.log-eyebrow {
+  color: #ff4545;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.log-header h1 {
+  margin: 8px 0;
+  font-size: 30px;
+  font-weight: 750;
+}
+
+.log-header p,
+.log-editor-heading p,
+.log-section-heading p {
+  color: #999;
+  margin: 0;
+  font-size: 13px;
+}
+
+.log-date-card {
+  min-width: 210px;
+  padding: 15px 18px;
+  border: 1px solid rgba(255, 65, 65, 0.25);
+  background: rgba(255, 45, 45, 0.06);
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.log-date-card span {
+  color: #ff6666;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  font-weight: 700;
+}
+
+.log-date-card strong {
+  font-size: 13px;
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.log-editor-card,
+.log-preview-card,
+.log-history-card {
+  background: rgba(22, 22, 25, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 17px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+}
+
+/* =========================================
+   EDITOR HEADING
+========================================= */
+
+.log-editor-heading,
+.log-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.log-editor-heading h2,
+.log-section-heading h2 {
+  font-size: 18px;
+  margin: 0 0 7px;
+  font-weight: 700;
+}
+
+.log-existing-badge,
+.log-count {
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  color: #ff7777;
+  background: rgba(255, 50, 50, 0.1);
+  border: 1px solid rgba(255, 60, 60, 0.2);
+  white-space: nowrap;
+}
+
+/* =========================================
+   EDITOR TOOLBAR
+========================================= */
+
+.log-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 13px;
+  background: #111114;
+  border: 1px solid #303035;
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+}
+
+.log-highlight-button {
+  width: 36px;
+  height: 34px;
+  border-radius: 7px;
+  background: #ffeb3b;
+  border: 1px solid #ffe000;
+  color: #171717;
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.2s ease;
+  box-shadow: 0 0 10px rgba(255, 235, 59, 0.2);
+}
+
+.log-highlight-button:hover {
+  background: #fff176;
+  box-shadow: 0 0 16px rgba(255, 235, 59, 0.45);
+  transform: translateY(-1px);
+}
+
+.log-highlight-button:active {
+  transform: scale(0.96);
+}
+
+.log-toolbar span {
+  color: #85858d;
+  font-size: 11px;
+}
+
+/* =========================================
+   RICH TEXT EDITOR
+========================================= */
+
+.log-textarea {
+  display: block;
+  width: 100%;
+  min-height: 270px;
+  padding: 19px;
+  outline: none;
+  border: 1px solid #303035;
+  border-radius: 0 0 10px 10px;
+  background: #111114;
+  color: #ededed;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.8;
+  transition: border 0.2s ease;
+  box-sizing: border-box;
+}
+
+.log-rich-editor {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  cursor: text;
+  resize: vertical;
+  overflow-y: auto;
+}
+
+.log-rich-editor:empty::before {
+  content: attr(data-placeholder);
+  color: #626269;
+  pointer-events: none;
+}
+
+.log-textarea:focus,
+.log-rich-editor:focus {
+  border-color: rgba(255, 65, 65, 0.65);
+  box-shadow: 0 0 0 2px rgba(255, 50, 50, 0.06);
+}
+
+.log-textarea::placeholder {
+  color: #626269;
+}
+
+.log-rich-editor span[style] {
+  background-color: #ffeb3b;
+  color: #111;
+  border-radius: 2px;
+  padding: 1px 2px;
+}
+
+/* =========================================
+   EDITOR FOOTER
+========================================= */
+
+.log-editor-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 16px;
+}
+
+.log-editor-footer > span {
+  color: #777;
+  font-size: 11px;
+}
+
+.log-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* =========================================
+   SAVE AND DELETE BUTTONS
+========================================= */
+
+.log-save-button,
+.log-delete-button {
+  border-radius: 8px;
+  padding: 10px 19px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.log-save-button {
+  color: white;
+  border: 1px solid #ed3333;
+  background: linear-gradient(135deg, #ff4545, #c91d1d);
+  box-shadow: 0 4px 15px rgba(255, 45, 45, 0.15);
+}
+
+.log-save-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 20px rgba(255, 45, 45, 0.3);
+}
+
+.log-delete-button {
+  color: #ff7777;
+  border: 1px solid rgba(255, 70, 70, 0.3);
+  background: rgba(255, 50, 50, 0.07);
+}
+
+.log-delete-button:hover:not(:disabled) {
+  background: rgba(255, 50, 50, 0.17);
+}
+
+.log-save-button:disabled,
+.log-delete-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   STATUS MESSAGES
+========================================= */
+
+.log-error,
+.log-success {
+  margin-top: 15px;
+  padding: 11px 13px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.log-error {
+  color: #ff7777;
+  background: rgba(255, 50, 50, 0.08);
+  border: 1px solid rgba(255, 50, 50, 0.2);
+}
+
+.log-success {
+  color: #72d99a;
+  background: rgba(50, 200, 110, 0.08);
+  border: 1px solid rgba(50, 200, 110, 0.2);
+}
+
+/* =========================================
+   PREVIEW
+========================================= */
+
+.log-section-heading > span {
+  color: #85858d;
+  font-size: 11px;
+}
+
+.log-preview-content {
+  color: #d5d5d5;
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 16px;
+  background: #111114;
+  border: 1px solid #303035;
+  border-radius: 10px;
+}
+
+.log-preview-content span {
+  background-color: #ffeb3b;
+  color: #111;
+  border-radius: 2px;
+  padding: 1px 2px;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.log-empty-state {
+  padding: 35px 15px;
+  text-align: center;
+  color: #888;
+  font-size: 13px;
+}
+
+.log-empty-icon {
+  font-size: 27px;
+}
+
+.log-empty-state h3 {
+  color: #ddd;
+  font-size: 15px;
+  margin: 12px 0 6px;
+}
+
+.log-empty-state p {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* =========================================
+   PREVIOUS ENTRIES
+========================================= */
+
+.log-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.log-history-item {
+  padding: 15px 17px;
+  background: #111114;
+  border: 1px solid #29292e;
+  border-radius: 10px;
+  transition: 0.2s ease;
+}
+
+.log-history-item:hover {
+  border-color: rgba(255, 65, 65, 0.35);
+  transform: translateY(-1px);
+}
+
+.log-history-item.active {
+  border-color: rgba(255, 65, 65, 0.5);
+  background: rgba(255, 45, 45, 0.045);
+}
+
+.log-history-date {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.log-history-date strong {
+  color: #eee;
+  font-size: 12px;
+}
+
+.log-history-date span {
+  color: #ff7777;
+  font-size: 10px;
+}
+
+.log-history-item p {
+  color: #929299;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 9px 0 0;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 700px) {
+  .log-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .log-date-card {
+    min-width: 0;
+  }
+
+  .log-editor-card,
+  .log-preview-card,
+  .log-history-card {
+    padding: 17px;
+  }
+
+  .log-header h1 {
+    font-size: 25px;
+  }
+
+  .log-editor-heading {
+    align-items: flex-start;
+  }
+
+  .log-editor-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .log-actions {
+    width: 100%;
+  }
+
+  .log-save-button,
+  .log-delete-button {
+    flex: 1;
+  }
+
+  .log-textarea {
+    min-height: 230px;
+  }
+
+  .log-toolbar {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 400px) {
+  .log-editor-heading h2,
+  .log-section-heading h2 {
+    font-size: 16px;
+  }
+
+  .log-toolbar span {
+    font-size: 10px;
+  }
+
+  .log-save-button,
+  .log-delete-button {
+    padding: 10px 12px;
+  }
+}

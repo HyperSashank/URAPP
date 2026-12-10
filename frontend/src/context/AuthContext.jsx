@@ -37,22 +37,35 @@ export const AuthProvider = ({ children }) => {
     restoreSession();
   }, []);
 
-  const login = async (credentials) => {
-    const response = await authService.login(credentials);
-
+  const saveSession = (response) => {
     localStorage.setItem('urapp_token', response.token);
     setUser(response.user);
-
     return response;
   };
 
+  const login = async (credentials) => {
+    const response = await authService.login(credentials);
+    return saveSession(response);
+  };
+
+  // Only starts registration and sends OTP.
+  // It does not save a token or authenticate the user.
   const register = async (userData) => {
-    const response = await authService.register(userData);
+    return authService.register(userData);
+  };
 
-    localStorage.setItem('urapp_token', response.token);
-    setUser(response.user);
+  // Called only after the user enters the signup OTP.
+  const verifyRegistration = async (data) => {
+    const response = await authService.verifyRegistration(data);
+    return saveSession(response);
+  };
 
-    return response;
+  const forgotPassword = async (data) => {
+    return authService.forgotPassword(data);
+  };
+
+  const resetPassword = async (data) => {
+    return authService.resetPassword(data);
   };
 
   const logout = () => {
@@ -66,6 +79,9 @@ export const AuthProvider = ({ children }) => {
     isAuthenticated: Boolean(user),
     login,
     register,
+    verifyRegistration,
+    forgotPassword,
+    resetPassword,
     logout
   };
 

@@ -8,14 +8,17 @@ import {
 } from 'react-router-dom';
 
 import MainLayout from './components/layout/mainLayout';
-
+import Exercise from './pages/Exercise/Exercise';
 import Dashboard from './pages/Dashboard/Dashboard';
 import Finance from './pages/Finance/Finance';
 import AuthPage from './pages/Auth/AuthPage';
 import Profile from './pages/Profile/Profile';
 import Diet from './pages/Diet/Diet';
+import ContentCreation from './pages/ContentCreation/ContentCreation';
 import { AuthProvider } from './context/AuthContext';
 import { SelectedDateProvider } from './context/SelectedDateContext';
+import LogMessages from './pages/LogMessages/LogMessages';
+import URData from './pages/URData/URData';
 
 import ProtectedRoute from './components/auth/ProtectedRoute';
 
@@ -80,38 +83,16 @@ function App() {
 
               <Route path="/finance" element={<Finance />} />
 
-              {/* <Route
-                path="/diet"
-                element={<PlaceholderPage title="Diet & Nutrition" />}
-              /> */}
-              <Route
-                 path="/diet"
-                 element={
-                  <ProtectedRoute>
-                    <Diet />
-                  </ProtectedRoute>
-                  }
-              />
 
-              <Route
-                path="/exercise"
-                element={<PlaceholderPage title="Exercise & Fitness" />}
-              />
+              <Route path="/diet" element={<Diet />} />
 
-              <Route
-                path="/content"
-                element={<PlaceholderPage title="Content Creation" />}
-              />
+              <Route path="/exercise" element={<Exercise />} />
 
-              <Route
-                path="/messages"
-                element={<PlaceholderPage title="Log Messages" />}
-              />
+              <Route path="/content" element={<ContentCreation />} />
 
-              <Route
-                path="/logs"
-                element={<PlaceholderPage title="Unified Logs" />}
-              />
+             <Route path="/logs" element={<LogMessages />} />
+
+             <Route path="/ur-data" element={<URData />} />
 
               <Route
                 path="/questionnaire"

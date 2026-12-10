@@ -1,5 +1,5 @@
 
-const createModel = require('./modelUtils');
+const createModel = require('../utils/modelUtils');
 
 const JournalEntry = createModel('JournalEntry');
 
@@ -7,12 +7,10 @@ module.exports = {
   ...JournalEntry,
 
   async getByDate(userId, date) {
-    return JournalEntry.findByUser(userId, { date });
+    return JournalEntry.findOneByUser(userId, { date });
   },
 
-  async getByCategory(userId, category) {
-    return JournalEntry.findByUser(userId, {
-      category
-    });
+  async getAllByUser(userId) {
+    return JournalEntry.findByUser(userId, {});
   }
 };
