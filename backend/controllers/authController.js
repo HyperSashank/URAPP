@@ -2,7 +2,7 @@
 const generateToken = require('../utils/generateToken');
 const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
-const nodemailer = require('nodemailer');
+// const nodemailer = require('nodemailer');
 
 const User = require('../models/User');
 const { getDB } = require('../config/database');
@@ -10,15 +10,15 @@ const { getDB } = require('../config/database');
 const OTP_EXPIRY_MINUTES = 10;
 const MAX_OTP_ATTEMPTS = 5;
 
-const transporter = nodemailer.createTransport({
-  host: process.env.EMAIL_HOST || 'smtp.gmail.com',
-  port: Number(process.env.EMAIL_PORT || 587),
-  secure: Number(process.env.EMAIL_PORT || 587) === 465,
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS
-  }
-});
+// const transporter = nodemailer.createTransport({
+//   host: process.env.EMAIL_HOST || 'smtp.gmail.com',
+//   port: Number(process.env.EMAIL_PORT || 587),
+//   secure: Number(process.env.EMAIL_PORT || 587) === 465,
+//   auth: {
+//     user: process.env.EMAIL_USER,
+//     pass: process.env.EMAIL_PASS
+//   }
+// });
 
 const formatUser = (user) => ({
   id: user._id.toString(),
@@ -49,16 +49,62 @@ function otpMatches(enteredOTP, storedHash) {
 }
 
 async function sendOTPEmail({ email, otp, subject, purpose }) {
-  await transporter.sendMail({
-    from: process.env.EMAIL_FROM || process.env.EMAIL_USER,
-    to: email,
-    subject,
-    text: `Your URAPP ${purpose} verification code is ${otp}.
+  const apiKey = process.env.MAILJET_API_KEY;
+  const secretKey = process.env.MAILJET_SECRET_KEY;
+  const senderEmail = process.env.MAILJET_SENDER_EMAIL;
+
+  if (!apiKey || !secretKey || !senderEmail) {
+    throw new Error('Mailjet environment variables are missing');
+  }
+
+  const emailPayload = {
+    Messages: [
+      {
+        From: {
+          Email: senderEmail,
+          Name: 'URAPP'
+        },
+        To: [
+          {
+            Email: email
+          }
+        ],
+        Subject: subject,
+        TextPart: `Your URAPP ${purpose} verification code is ${otp}.
 
 This code expires in ${OTP_EXPIRY_MINUTES} minutes.
 
 Do not share this code with anyone.`
-  });
+      }
+    ]
+  };
+
+  const credentials = Buffer.from(
+    `${apiKey}:${secretKey}`
+  ).toString('base64');
+
+  const response = await fetch(
+    'https://api.mailjet.com/v3.1/send',
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Basic ${credentials}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(emailPayload)
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    console.error('Mailjet API error:', result);
+    throw new Error('Failed to send OTP email through Mailjet');
+  }
+
+  console.log('Mailjet email sent successfully:', result);
+
+  return result;
 }
 
 // REGISTER: SEND OTP, DO NOT CREATE USER YET
