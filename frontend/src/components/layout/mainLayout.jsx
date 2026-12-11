@@ -5,7 +5,7 @@ import Sidebar from '../Sidebar/Sidebar';
 import Navbar from '../Navbar/Navbar';
 import ProfileMenu from '../ProfileMenu/ProfileMenu';
 import OfflineNotice from '../common/offlineNotice';
-import './MainLayout.css';
+import './mainLayout.css';
 
 function MainLayout({ children }) {
   const [collapsed, setCollapsed] = useState(false);
