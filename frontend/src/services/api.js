@@ -1,8 +1,6 @@
 
 const API_BASE_URL =
   import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-    // import.meta.env.VITE_API_URL;
-
 
 const api = async (endpoint, options = {}) => {
   const token = localStorage.getItem('urapp_token');
@@ -16,18 +14,31 @@ const api = async (endpoint, options = {}) => {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    ...options,
-    headers
-  });
+  const url = `${API_BASE_URL}${endpoint}`;
 
-  const data = await response.json().catch(() => ({}));
+  console.log('API REQUEST:', url);
 
-  if (!response.ok) {
-    throw new Error(data.message || 'Something went wrong');
+  try {
+    const response = await fetch(url, {
+      ...options,
+      headers
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    console.log('API STATUS:', response.status);
+    console.log('API RESPONSE:', data);
+
+    if (!response.ok) {
+      throw new Error(data.message || 'Something went wrong');
+    }
+
+    return data;
+
+  } catch (error) {
+    console.error('API ERROR:', error);
+    throw error;
   }
-
-  return data;
 };
 
 export default api;
