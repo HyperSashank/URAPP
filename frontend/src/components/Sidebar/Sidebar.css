@@ -196,6 +196,37 @@
 
 @media (max-width: 768px) {
   .sidebar {
+    display: flex;
+    width: min(var(--sidebar-width), 85vw);
+    max-width: 320px;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 120;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+  }
+
+  .sidebar.sidebar-mobile-open {
+    transform: translateX(0);
+  }
+
+  /* Always show navigation labels on mobile */
+  .sidebar-collapsed {
+    width: min(var(--sidebar-width), 85vw);
+  }
+
+  .sidebar-collapsed .sidebar-brand,
+  .sidebar-collapsed .sidebar-link {
+    justify-content: flex-start;
+  }
+
+  .sidebar-collapsed .sidebar-link {
+    padding: 0 13px;
+  }
+
+  .sidebar-collapse {
     display: none;
   }
 }

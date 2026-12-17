@@ -19,13 +19,24 @@
   min-height: calc(100vh - var(--topbar-height));
 }
 
+
 @media (max-width: 768px) {
   .main-area,
   .main-area.sidebar-is-collapsed {
     margin-left: 0;
+    width: 100%;
   }
 
   .page-content {
     padding: 18px 15px 100px;
+  }
+
+  .mobile-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: 110;
   }
 }

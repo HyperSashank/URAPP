@@ -28,10 +28,19 @@ const navigationItems = [
   { name: 'Questionnaire', path: '/questionnaire', icon: ClipboardList }
 ];
 
-function Sidebar({ collapsed, setCollapsed }) {
+function Sidebar({
+  collapsed,
+  setCollapsed,
+  mobileOpen,
+  onNavigate
+}) {
   return (
-    <aside className={`sidebar ${collapsed ? 'sidebar-collapsed' : ''}`}>
-
+    <aside
+      className={`sidebar
+        ${collapsed ? 'sidebar-collapsed' : ''}
+        ${mobileOpen ? 'sidebar-mobile-open' : ''}
+      `}
+    >
       <div className="sidebar-brand">
         <div className="brand-symbol">
           <Sparkles size={21} />
@@ -58,6 +67,7 @@ function Sidebar({ collapsed, setCollapsed }) {
               key={item.path}
               to={item.path}
               end={item.path === '/'}
+              onClick={onNavigate}
               title={collapsed ? item.name : undefined}
               className={({ isActive }) =>
                 `sidebar-link ${isActive ? 'active' : ''}`
@@ -89,7 +99,11 @@ function Sidebar({ collapsed, setCollapsed }) {
           )}
 
           {!collapsed && (
-            <NavLink to="/profile" className="profile-settings">
+            <NavLink
+              to="/profile"
+              className="profile-settings"
+              onClick={onNavigate}
+            >
               <UserRound size={17} />
             </NavLink>
           )}
@@ -108,7 +122,6 @@ function Sidebar({ collapsed, setCollapsed }) {
           {!collapsed && <span>Collapse sidebar</span>}
         </button>
       </div>
-
     </aside>
   );
 }

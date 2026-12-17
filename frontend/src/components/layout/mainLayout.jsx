@@ -3,7 +3,6 @@ import { useState } from 'react';
 
 import Sidebar from '../Sidebar/Sidebar';
 import Navbar from '../Navbar/Navbar';
-import ProfileMenu from '../ProfileMenu/ProfileMenu';
 import OfflineNotice from '../common/offlineNotice';
 import './mainLayout.css';
 
@@ -11,7 +10,9 @@ function MainLayout({ children }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const closeMobileMenu = () => setMobileMenuOpen(false);
+  const closeMobileMenu = () => {
+    setMobileMenuOpen(false);
+  };
 
   const toggleMobileMenu = () => {
     setMobileMenuOpen((previous) => !previous);
@@ -23,7 +24,16 @@ function MainLayout({ children }) {
       <Sidebar
         collapsed={collapsed}
         setCollapsed={setCollapsed}
+        mobileOpen={mobileMenuOpen}
+        onNavigate={closeMobileMenu}
       />
+
+      {mobileMenuOpen && (
+        <div
+          className="mobile-sidebar-overlay"
+          onClick={closeMobileMenu}
+        />
+      )}
 
       <div className={`main-area ${collapsed ? 'sidebar-is-collapsed' : ''}`}>
 
@@ -34,12 +44,6 @@ function MainLayout({ children }) {
         </main>
 
       </div>
-
-      <ProfileMenu
-        open={mobileMenuOpen}
-        onToggle={toggleMobileMenu}
-        onClose={closeMobileMenu}
-      />
 
       <OfflineNotice />
 

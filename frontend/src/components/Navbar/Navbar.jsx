@@ -41,11 +41,12 @@ function Navbar({ onMobileMenu }) {
 
       <div className="topbar-left">
         <button
-          className="mobile-menu-trigger"
-          onClick={onMobileMenu}
-          aria-label="Open navigation"
+            className="mobile-menu-trigger"
+            onClick={onMobileMenu}
+            aria-label="Toggle navigation menu"
+            aria-expanded={undefined}
         >
-          <Menu size={21} />
+        <Menu size={21} />
         </button>
 
         <div>
