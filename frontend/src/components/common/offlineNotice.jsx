@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { WifiOff, RefreshCw } from 'lucide-react';
 
-import './OfflineNotice.css';
+import './offlineNotice.css';
 
 function OfflineNotice() {
   const [isOnline, setIsOnline] = useState(navigator.onLine);

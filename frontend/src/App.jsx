@@ -15,7 +15,7 @@ import AuthPage from './pages/Auth/AuthPage';
 import Profile from './pages/Profile/Profile';
 import Diet from './pages/Diet/Diet';
 import ContentCreation from './pages/ContentCreation/ContentCreation';
-import { AuthProvider } from './context/AuthContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import { SelectedDateProvider } from './context/SelectedDateContext';
 import LogMessages from './pages/LogMessages/LogMessages';
 import URData from './pages/URData/URData';
@@ -66,23 +66,49 @@ function AppLayout() {
   );
 }
 
+// Handles the root URL without changing it to /auth
+function HomeRoute() {
+  const { isAuthenticated, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="auth-loading">
+        <div className="auth-loader"></div>
+        <p>Preparing your URAPP workspace...</p>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return <AuthPage />;
+  }
+
+  return (
+    <SelectedDateProvider>
+      <MainLayout>
+        <Dashboard />
+      </MainLayout>
+    </SelectedDateProvider>
+  );
+}
+
 function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
         <Routes>
 
-          {/* Public authentication route */}
+          {/* Root URL: login when logged out, dashboard when logged in */}
+          <Route path="/" element={<HomeRoute />} />
+
+          {/* Authentication URL retained as an alias */}
           <Route path="/auth" element={<AuthPage />} />
 
           {/* Protected application routes */}
           <Route element={<ProtectedRoute />}>
             <Route element={<AppLayout />}>
 
-              <Route path="/" element={<Dashboard />} />
-
               <Route path="/finance" element={<Finance />} />
-
 
               <Route path="/diet" element={<Diet />} />
 
@@ -90,9 +116,9 @@ function App() {
 
               <Route path="/content" element={<ContentCreation />} />
 
-             <Route path="/logs" element={<LogMessages />} />
+              <Route path="/logs" element={<LogMessages />} />
 
-             <Route path="/ur-data" element={<URData />} />
+              <Route path="/ur-data" element={<URData />} />
 
               <Route
                 path="/questionnaire"
